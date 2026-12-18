@@ -1,0 +1,6 @@
+{
+  "name": "ByteDock",
+  "description": "Fast, dark-themed file-download and sharing platform with dual file sources, EarnLink.in monetization gating, and YouTube thumbnail-to-logo support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

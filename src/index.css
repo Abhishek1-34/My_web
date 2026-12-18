@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #06060A;
+    color: #F5F5FA;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #8B5CF6;
+  }
+}
+
+.font-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Frosted obsidian Glassmorphism surfaces */
+.glass-panel {
+  background: rgba(16, 15, 24, 0.62);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+}
+
+.glass-panel-hover {
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(24, 21, 36, 0.72);
+  border-color: rgba(167, 139, 250, 0.3);
+}
+
+.glass-input {
+  background: rgba(8, 8, 13, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.glass-input:focus {
+  border-color: rgba(139, 92, 246, 0.65);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14);
+}
+
+/* Brand primary button: rich violet to crimson highlight */
+.btn-brand {
+  background: linear-gradient(135deg, #7C3AED 0%, #9333EA 52%, #E11D48 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px -8px rgba(139, 92, 246, 0.55);
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+.btn-brand:hover {
+  filter: brightness(1.09);
+}
+
+.btn-brand:active {
+  transform: scale(0.985);
+}
+
+/* Ambient purple & crimson obsidian backdrop */
+.obsidian-aura {
+  background-color: #06060A;
+  background-image:
+    radial-gradient(620px circle at 14% 8%, rgba(124, 58, 237, 0.19), transparent 62%),
+    radial-gradient(540px circle at 88% 14%, rgba(225, 29, 72, 0.14), transparent 60%),
+    radial-gradient(700px circle at 52% 92%, rgba(109, 40, 217, 0.11), transparent 65%);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06060A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
